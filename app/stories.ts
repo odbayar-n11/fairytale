@@ -9,12 +9,19 @@
 // - words:   every word you want to be clickable, written exactly as in the story
 //            (punctuation like . , ! ? is ignored), with its Mongolian meaning
 
+export type StoryQuestion = {
+  text: string
+  choices: string[]
+  answer: number
+}
+
 export type Story = {
   id: string
   title: string
   image: string | null
   content: string
   pages?: string[]
+  questions?: StoryQuestion[]
   words: { word: string; meaning: string }[]
 }
 
@@ -34,6 +41,33 @@ export const stories: Story[] = [
 오누이는 동아줄을 타고 하늘로 올라갔어요.
 호랑이는 썩은 동아줄을 타다가 땅으로 떨어졌어요.
 오빠는 달이 되고 여동생은 해가 되었어요.`,
+    questions: [
+      {
+  text: "어머니는 집으로 돌아올 때 무엇을 가지고 있었나요?",
+  choices: ["떡", "신발", "도끼", "호박씨"],
+  answer: 0,
+},
+{
+  text: "호랑이는 오누이의 집에 갈 때 누구의 옷을 입었나요?",
+  choices: ["오빠의 옷", "어머니의 옷", "여동생의 옷", "새 옷"],
+  answer: 1,
+},
+{
+  text: "오누이는 호랑이를 피해 어디로 도망쳤나요?",
+  choices: ["마을", "집 안", "나무 위", "연못"],
+  answer: 2,
+},
+{
+  text: "하늘에서 무엇이 내려왔나요?",
+  choices: ["튼튼한 동아줄", "사다리", "나뭇가지", "다리"],
+  answer: 0,
+},
+{
+  text: "이야기 끝에 여동생은 무엇이 되었나요?",
+  choices: ["달", "별", "해", "구름"],
+  answer: 2,
+},
+    ],
     words: [
       { word: "옛날", meaning: "эрт урьд" },
       { word: "옛적에", meaning: "эрт цагт" },
@@ -106,6 +140,35 @@ export const stories: Story[] = [
 욕심 많은 놀부는 일부러 제비의 다리를 부러뜨리고 치료했어요.
 하지만 놀부의 박에서는 도깨비들이 튀어나왔어요.
 놀부는 잘못을 뉘우치고 흥부와 사이좋게 살았어요.`,
+
+questions: [
+  {
+    text: "흥부는 다친 어떤 동물을 발견했나요?",
+    choices: ["제비", "호랑이", "두꺼비", "소"],
+    answer: 0,
+  },
+  {
+    text: "흥부는 제비의 어디를 치료해 주었나요?",
+    choices: ["다리", "날개", "꼬리", "부리"],
+    answer: 0,
+  },
+  {
+    text: "제비는 다음 해에 흥부에게 무엇을 가져다주었나요?",
+    choices: ["금도끼", "꽃신", "박씨", "동아줄"],
+    answer: 2,
+  },
+  {
+    text: "흥부의 박을 자르자 무엇이 들어 있었나요?",
+    choices: ["도깨비", "금은보화", "떡", "꽃"],
+    answer: 1,
+  },
+  {
+    text: "놀부의 박에서는 무엇이 튀어나왔나요?",
+    choices: ["제비", "산신령", "도깨비들", "호랑이"],
+    answer: 2,
+  },
+],
+
     words: [
       { word: "옛날에", meaning: "эрт урьдын цагт" },
       { word: "흥부와", meaning: "Хөнбү болон" },
@@ -177,6 +240,35 @@ export const stories: Story[] = [
 콩쥐는 잔치에 가는 길에 꽃신 한 짝을 잃어버렸어요.
 원님은 꽃신의 주인을 찾아 콩쥐를 만났어요.
 콩쥐는 원님과 결혼하여 행복하게 살았어요.`,
+
+questions: [
+  {
+    text: "콩쥐에게 매일 힘든 일을 시킨 사람들은 누구인가요?",
+    choices: ["흥부와 놀부", "새어머니와 팥쥐", "어머니와 오누이", "원님과 선녀"],
+    answer: 1,
+  },
+  {
+    text: "새어머니는 콩쥐에게 무엇을 하라고 했나요?",
+    choices: ["밑 빠진 독에 물 채우기", "나무하기", "박씨 심기", "떡 만들기"],
+    answer: 0,
+  },
+  {
+    text: "독의 구멍을 막아 준 동물은 무엇인가요?",
+    choices: ["제비", "두꺼비", "호랑이", "소"],
+    answer: 1,
+  },
+  {
+    text: "선녀는 콩쥐에게 무엇을 주었나요?",
+    choices: ["도끼와 동아줄", "떡과 박씨", "아름다운 옷과 꽃신", "금은보화"],
+    answer: 2,
+  },
+  {
+    text: "원님은 누구를 찾아 콩쥐를 만났나요?",
+    choices: ["꽃신의 주인", "제비의 주인", "도끼의 주인", "박씨의 주인"],
+    answer: 0,
+  },
+],
+
     words: [
       { word: "옛날에", meaning: "эрт урьдын цагт" },
       { word: "콩쥐라는", meaning: "Кунжүй гэдэг" },
@@ -257,6 +349,35 @@ export const stories: Story[] = [
 산신령이 쇠도끼를 보여 주자 나무꾼은 기뻐하며 자신의 것이라고 했어요.
 산신령은 나무꾼의 정직한 마음에 감동했어요.
 산신령은 나무꾼에게 세 개의 도끼를 모두 선물로 주었어요.`,
+
+questions: [
+  {
+    text: "나무꾼은 도끼를 어디에 빠뜨렸나요?",
+    choices: ["강", "우물", "연못", "산"],
+    answer: 2,
+  },
+  {
+    text: "나무꾼 앞에 나타난 사람은 누구인가요?",
+    choices: ["선녀", "산신령", "원님", "도깨비"],
+    answer: 1,
+  },
+  {
+    text: "산신령이 처음 보여 준 도끼는 무엇인가요?",
+    choices: ["쇠도끼", "금도끼", "은도끼", "나무도끼"],
+    answer: 1,
+  },
+  {
+    text: "나무꾼의 진짜 도끼는 무엇이었나요?",
+    choices: ["금도끼", "은도끼", "나무도끼", "쇠도끼"],
+    answer: 3,
+  },
+  {
+    text: "산신령은 정직한 나무꾼에게 무엇을 주었나요?",
+    choices: ["세 개의 도끼 모두", "금도끼만", "은도끼만", "돈"],
+    answer: 0,
+  },
+],
+
     words: [
       { word: "옛날에", meaning: "эрт урьдын цагт" },
       { word: "가난하지만", meaning: "ядуу боловч" },
@@ -323,6 +444,35 @@ export const stories: Story[] = [
 도둑은 어둠 속에서 호랑이의 등에 올라탔어요.
 호랑이는 곶감이 자기 등에 올라탔다고 생각하고 깜짝 놀랐어요.
 겁에 질린 호랑이는 산속으로 달아났어요.`,
+
+questions: [
+  {
+    text: "호랑이는 왜 마을로 내려왔나요?",
+    choices: ["배고파서", "잔치에 가려고", "도끼를 찾으려고", "잠을 자려고"],
+    answer: 0,
+  },
+  {
+    text: "어머니가 아기에게 무엇을 주자 울음을 그쳤나요?",
+    choices: ["떡", "곶감", "꽃신", "박씨"],
+    answer: 1,
+  },
+  {
+    text: "도둑은 무엇을 훔치러 왔나요?",
+    choices: ["박", "도끼", "꽃신", "소"],
+    answer: 3,
+  },
+  {
+    text: "도둑은 호랑이를 무엇으로 착각했나요?",
+    choices: ["말", "소", "양", "개"],
+    answer: 1,
+  },
+  {
+    text: "겁에 질린 호랑이는 어디로 달아났나요?",
+    choices: ["마을", "연못", "산속", "집 안"],
+    answer: 2,
+  },
+],
+
     words: [
       { word: "옛날에", meaning: "эрт урьдын цагт" },
       { word: "깊은", meaning: "гүн" },

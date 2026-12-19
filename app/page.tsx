@@ -1,5 +1,6 @@
 "use client"
 
+
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useAuth } from "./AuthProvider"
 import { stories } from "./stories"
@@ -191,6 +192,7 @@ export default function Page() {
       onNext={() => goTo(center + 1)}
       />
     )}
+
   </div>
 )
 }
