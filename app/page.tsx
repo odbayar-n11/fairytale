@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import Image from "next/image"
 import { useAuth } from "./AuthProvider"
 import { stories, type Story } from "./stories"
 
@@ -396,6 +397,9 @@ export default function Page() {
 
 // ---------- pieces ----------
 
+// picture book is at most the screen width (minus the turn buttons) and the pictures are 1664px wide
+const BOOK_SIZES = "(min-width: 1800px) 1664px, calc(100vw - 112px)"
+
 // Унших for a story with pictures: one picture + one sentence per page
 function PictureBook({
   story,
@@ -442,8 +446,7 @@ function PictureBook({
         {/* the page */}
         <div className="relative aspect-[16/9] rounded-[28px] overflow-hidden" style={{ background: PAPER, color: INK, boxShadow: "0 40px 80px rgba(8,12,28,0.5)", containerType: "inline-size" }}>
           <div key={at} className={`absolute inset-0 ${dir > 0 ? "page-in-next" : "page-in-prev"}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={pages[at]} alt="" className="absolute inset-0 w-full h-full object-contain pointer-events-none" draggable={false} />
+            <Image src={pages[at]} alt="" fill sizes={BOOK_SIZES} loading="eager" fetchPriority="high" className="object-contain pointer-events-none" draggable={false} />
             <div className="absolute inset-y-0 flex items-center" style={{ left: "50%", right: "6%" }}>
               <StoryText
               story={story}
@@ -457,6 +460,12 @@ function PictureBook({
             </div>
           </div>
           <div className="absolute right-6 bottom-5 text-sm font-bold opacity-40">{at + 1} / {pages.length}</div>
+          {/* download the nearby pages in the background so turning is instant */}
+          <div className="absolute inset-0 invisible pointer-events-none" aria-hidden>
+            {[at - 1, at + 1, at + 2].filter((i) => i >= 0 && i <= last).map((i) => (
+              <Image key={pages[i]} src={pages[i]} alt="" fill sizes={BOOK_SIZES} loading="eager" fetchPriority="low" className="object-contain" />
+            ))}
+          </div>
         </div>
 
         {/* turn buttons */}
@@ -561,7 +570,8 @@ function StoryText({
 
 function StoryImage({ story, accent, big }: { story: Story; accent: string; big?: boolean }) {
   if (story.image) {
-    return <img src={story.image} alt="" draggable={false} className="absolute inset-0 w-full h-full object-cover" />
+    // big = book cover / reading page, small = list thumbnail (no need to download the full picture)
+    return <Image src={story.image} alt="" fill sizes={big ? "(min-width: 1800px) 1672px, 100vw" : "64px"} loading={big ? "eager" : "lazy"} draggable={false} className="object-cover" />
   }
   // no picture: soft gingham paper with the first letter
   return (
