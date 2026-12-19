@@ -27,3 +27,25 @@ body {
   color: var(--foreground);
   font-family: var(--font-kr), var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+/* ---------- animations (book page turns, popups, fades) ---------- */
+@keyframes turnNext { from { transform: rotateY(-11deg) } to { transform: rotateY(-169deg) } }
+@keyframes turnPrev { from { transform: rotateY(11deg) } to { transform: rotateY(169deg) } }
+@keyframes pageInNext { from { opacity: 0; transform: translateX(40px) } to { opacity: 1; transform: none } }
+@keyframes pageInPrev { from { opacity: 0; transform: translateX(-40px) } to { opacity: 1; transform: none } }
+@keyframes shadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes shadeOut { from { opacity: 1 } to { opacity: 0 } }
+@keyframes reveal { from { background: rgba(0,0,0,0.35) } to { background: rgba(0,0,0,0) } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.97) } to { opacity: 1 } }
+.page-in-next { animation: pageInNext 0.45s cubic-bezier(.2,.7,.2,1) both }
+.page-in-prev { animation: pageInPrev 0.45s cubic-bezier(.2,.7,.2,1) both }
+.turn-next { animation: turnNext 0.8s cubic-bezier(.45,.05,.25,1) both }
+.turn-prev { animation: turnPrev 0.8s cubic-bezier(.45,.05,.25,1) both }
+.turn-shade-front { animation: shadeIn 0.8s ease-in both }
+.turn-shade-back { animation: shadeOut 0.8s ease-out both }
+.turn-reveal { animation: reveal 0.8s ease-out both }
+.fade-up { animation: fadeUp 0.45s cubic-bezier(.2,.7,.2,1) both }
+.fade-in { animation: fadeIn 0.25s ease both }
+.pop { animation: pop 0.25s cubic-bezier(.2,.7,.2,1) both }
