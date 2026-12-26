@@ -57,7 +57,7 @@ export function PictureBook({
         {/* the page */}
         <div className="relative aspect-[16/9] rounded-[28px] overflow-hidden" style={{ background: PAPER, color: INK, boxShadow: "0 40px 80px rgba(8,12,28,0.5)", containerType: "inline-size" }}>
 {at === pages.length ? (
- <Quiz questions={story.questions ?? []} />
+ <Quiz storyId={story.id} questions={story.questions ?? []} />
 ) : (
   <div key={at} className={`absolute inset-0 ${dir > 0 ? "page-in-next" : "page-in-prev"}`}>
     <Image
