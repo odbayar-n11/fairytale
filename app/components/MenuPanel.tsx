@@ -8,6 +8,7 @@ type QuizResult = {
   totalQuestions: number
   correctAnswers: number
   incorrectAnswers: number
+  updatedAt: string
   createdAt: string
 }
 
@@ -81,7 +82,7 @@ export function MenuPanel({
                       {result.totalQuestions} асуултаас {result.correctAnswers} зөв, {result.incorrectAnswers} буруу
                     </div>
                     <div className="mt-1 text-xs opacity-50">
-                      {new Date(result.createdAt).toLocaleDateString("mn-MN")}
+                      {new Date(result.updatedAt ?? result.createdAt).toLocaleDateString("mn-MN")}
                     </div>
                   </li>
                 )
