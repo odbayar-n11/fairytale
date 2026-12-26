@@ -4,13 +4,12 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { IconEye } from "./icons"
+import { BG } from "./theme"
 
-// shared look of /login and /signup: white card with the form on the left and a story picture on the right
+// shared look of /login and /signup: white card with the form on the left and a picture on the right
 export function AuthCard({
   title,
   subtitle,
-  image,
-  imageClassName = "",
   button,
   error,
   onSubmit,
@@ -19,8 +18,6 @@ export function AuthCard({
 }: {
   title: string
   subtitle: string
-  image: string
-  imageClassName?: string // which part of the picture to show
   button: string
   error: string
   onSubmit: () => Promise<void>
@@ -38,10 +35,11 @@ export function AuthCard({
   }
 
   return (
-    <main className="min-h-dvh w-full grid place-items-center p-4 sm:p-8 bg-[#07240f] text-[#2b2b2b]">
+    <main className="min-h-dvh w-full grid place-items-center p-4 sm:p-8 text-[#2b2b2b]" style={{ background: BG }}>
       <div className="w-full max-w-md lg:max-w-[1080px] lg:min-h-[min(740px,calc(100dvh-4rem))] grid lg:grid-cols-2 rounded-[36px] lg:rounded-[44px] bg-white p-3 lg:p-4">
-        <div className="relative overflow-hidden h-44 lg:h-auto rounded-[26px] lg:rounded-[32px] bg-[#6b9fd0] lg:order-2">
-          <Image src={image} alt="" fill sizes="(min-width: 1024px) 1250px, 450px" loading="eager" draggable={false} className={`object-cover ${imageClassName}`} />
+        {/* the panel has the same colour as the picture's background, so the whole scene fits without visible edges */}
+        <div className="relative overflow-hidden h-44 lg:h-auto rounded-[26px] lg:rounded-[32px] bg-[#232122] lg:order-2">
+          <Image src="/auth/storyteller.jpg" alt="" fill sizes="736px" loading="eager" draggable={false} className="object-contain lg:scale-[1.4]" />
         </div>
 
         <div className="grid place-items-center px-4 py-8 sm:px-8 lg:order-1">

@@ -32,9 +32,6 @@ export default function Page() {
     <AuthCard
     title="Бүртгүүлэх ✨"
     subtitle="Шинэ бүртгэл үүсгээрэй."
-    image="/stories/horangi-gotgam.webp"
-    // zoomed in on the boy and the tiger, so the title is not cut off at the edges
-    imageClassName="lg:object-[26%_50%] lg:origin-bottom lg:scale-[1.42]"
     button="Бүртгүүлэх"
     error={error}
     onSubmit={handleSubmit}
