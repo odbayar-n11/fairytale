@@ -1,4 +1,3 @@
-// shared colours, sizes and small helpers used by all the components
 
 export const BG = "linear-gradient(180deg, #27304d 0%, #36426a 48%, #2a3352 100%)"
 export const PAPER = "#f6f1e7"
@@ -12,11 +11,9 @@ export const cleanWord = (word: string) => word.replace(/[^\p{L}\p{N}]/gu, "")
 export const pad = (n: number) => String(n).padStart(2, "0")
 export const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
 
-// the clicked word (index = its position in the text, -1 when picked from the word list)
 export type ActiveWord = { index: number; word: string } | null
 export type SetActiveWord = (w: ActiveWord) => void
 
-// a page turn in the book: from one story to another, forward (1) or back (-1)
 export type Flip = { from: number; to: number; dir: 1 | -1 } | null
 
 export type Panel = "none" | "search" | "menu" | "read"

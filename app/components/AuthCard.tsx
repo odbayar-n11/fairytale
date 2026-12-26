@@ -6,7 +6,6 @@ import Link from "next/link"
 import { IconEye } from "./icons"
 import { BG } from "./theme"
 
-// shared look of /login and /signup: white card with the form on the left and a picture on the right
 export function AuthCard({
   title,
   subtitle,
@@ -37,7 +36,7 @@ export function AuthCard({
   return (
     <main className="min-h-dvh w-full grid place-items-center p-4 sm:p-8 text-[#2b2b2b]" style={{ background: BG }}>
       <div className="w-full max-w-md lg:max-w-[1080px] lg:min-h-[min(740px,calc(100dvh-4rem))] grid lg:grid-cols-2 rounded-[36px] lg:rounded-[44px] bg-white p-3 lg:p-4">
-        {/* the panel has the same colour as the picture's background, so the whole scene fits without visible edges */}
+
         <div className="relative overflow-hidden h-44 lg:h-auto rounded-[26px] lg:rounded-[32px] bg-[#232122] lg:order-2">
           <Image src="/auth/storyteller.jpg" alt="" fill sizes="736px" loading="eager" draggable={false} className="object-contain lg:scale-[1.4]" />
         </div>
@@ -66,7 +65,6 @@ export function AuthCard({
   )
 }
 
-// rounded input with an icon on the right; for passwords the icon shows / hides the text
 export function AuthField({ label, icon, type = "text", ...input }: { label: string; icon?: React.ReactNode } & React.ComponentProps<"input">) {
   const [visible, setVisible] = useState(false)
   const password = type === "password"

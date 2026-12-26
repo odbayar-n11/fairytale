@@ -28,7 +28,7 @@ body {
   font-family: var(--font-kr), var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-/* ---------- animations (book page turns, popups, fades) ---------- */
+
 @keyframes turnNext { from { transform: rotateY(-11deg) } to { transform: rotateY(-169deg) } }
 @keyframes turnPrev { from { transform: rotateY(11deg) } to { transform: rotateY(169deg) } }
 @keyframes pageInNext { from { opacity: 0; transform: translateX(40px) } to { opacity: 1; transform: none } }

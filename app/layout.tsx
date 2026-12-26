@@ -13,7 +13,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// heavy Korean display font for titles
 const display = Black_Han_Sans({
   variable: "--font-display",
   weight: "400",
@@ -21,14 +20,12 @@ const display = Black_Han_Sans({
   preload: false,
 });
 
-// Korean + Cyrillic (Mongolian) body text
 const notoKr = Noto_Sans_KR({
   variable: "--font-kr",
   subsets: ["latin", "cyrillic"],
   preload: false,
 });
 
-// hand-written Korean font for the story pages
 const hand = Gaegu({
   variable: "--font-hand-kr",
   weight: ["400", "700"],

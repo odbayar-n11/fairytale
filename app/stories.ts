@@ -1,13 +1,3 @@
-// All fairytales live here. To add one, copy a block below and change it.
-//
-// - id:      any unique short name
-// - title:   Korean title
-// - image:   put the picture in /public/stories/ and write "/stories/<file name>"
-//            (or null for a coloured cover with the first letter)
-// - content: the Korean story. Use new lines for paragraphs.
-// - pages:   (optional) one picture per line of content, shown as a picture book in Унших
-// - words:   every word you want to be clickable, written exactly as in the story
-//            (punctuation like . , ! ? is ignored), with its Mongolian meaning
 
 export type StoryQuestion = {
   text: string

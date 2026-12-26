@@ -2,7 +2,6 @@ import { stories } from "../stories"
 import { StoryImage } from "./StoryImage"
 import { accentOf, INK } from "./theme"
 
-// search popup: finds stories by title, text or Mongolian meaning
 export function SearchPanel({
   query,
   setQuery,

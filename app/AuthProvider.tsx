@@ -3,7 +3,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 
-// server messages shown to the user in Mongolian
 const ERRORS: Record<string, string> = {
   "login denied": "Имэйл эсвэл нууц үг буруу байна",
   "email already used": "Энэ имэйл аль хэдийн бүртгэлтэй байна",
@@ -26,7 +25,6 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | null>(null)
 
-// when the token stops working (the "exp" written inside the JWT), in ms
 const expiresAt = (token: string) => {
   try {
     const payload = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")
@@ -36,8 +34,6 @@ const expiresAt = (token: string) => {
   }
 }
 
-// token is kept in a cookie so proxy.ts (middleware) can read it on the server too;
-// the cookie lives exactly as long as the token
 const saveToken = (token: string) => {
   const seconds = Math.max(0, Math.floor((expiresAt(token) - Date.now()) / 1000))
   document.cookie = `token=${token}; path=/; max-age=${seconds}; samesite=lax`
@@ -53,7 +49,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
-  // forget the user and go to the login page
   const logout = useCallback(() => {
     clearToken()
     setToken(null)
@@ -62,7 +57,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     router.refresh()
   }, [router])
 
-  // on page load: if there is a token, ask the backend who we are
   useEffect(() => {
     const loadUser = async () => {
       const saved = readToken()
@@ -74,7 +68,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUser(await res.json())
           setToken(saved)
         } catch {
-          // expired or rejected token -> login page
           logout()
         }
       }
@@ -83,8 +76,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     loadUser()
   }, [logout])
 
-  // the moment the token expires -> login page
-  // (also checked when you come back to the tab, since timers pause while the computer sleeps)
   useEffect(() => {
     if (!token) return
     const check = () => {

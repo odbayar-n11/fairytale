@@ -1,6 +1,5 @@
 import { INK, PAPER } from "./theme"
 
-// shown when app/stories.ts has no stories
 export function EmptyLibrary() {
   return (
     <div className="absolute inset-0 grid place-items-center">

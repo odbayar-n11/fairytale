@@ -1,7 +1,6 @@
 import type { Story } from "../stories"
 import { cleanWord, INK, type ActiveWord, type SetActiveWord } from "./theme"
 
-// story text where every word with a meaning is clickable and shows its Mongolian meaning
 export function StoryText({
   story,
   accent,

@@ -6,7 +6,6 @@ import { StoryImage } from "./StoryImage"
 import { StoryText } from "./StoryText"
 import { BG, INK, PAPER, type ActiveWord, type SetActiveWord } from "./theme"
 
-// full-screen Унших: picture book when the story has pages, otherwise the whole text + word list
 export function Reader({
   story,
   accent,
@@ -43,7 +42,6 @@ export function Reader({
   )
 }
 
-// a story without pictures: cover on top, text on the left, clickable word list on the right
 function TextReader({ story, accent, activeWord, setActiveWord }: { story: Story; accent: string; activeWord: ActiveWord; setActiveWord: SetActiveWord }) {
   return (
     <div className="max-w-4xl mx-auto px-6 pb-20 fade-up">

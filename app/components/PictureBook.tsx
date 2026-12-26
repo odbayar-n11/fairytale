@@ -8,10 +8,8 @@ import { IconNext, IconPrev } from "./icons"
 import { StoryText } from "./StoryText"
 import { clamp, INK, PAPER, type ActiveWord, type SetActiveWord } from "./theme"
 
-// picture book is at most the screen width (minus the turn buttons) and the pictures are 1664px wide
 const BOOK_SIZES = "(min-width: 1800px) 1664px, calc(100vw - 112px)"
 
-// Унших for a story with pictures: one picture + one sentence per page
 export function PictureBook({
   story,
   accent,
@@ -35,7 +33,6 @@ export function PictureBook({
     setActiveWord(null)
   }
 
-  // ← → turn the pages of the picture book
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0
@@ -52,9 +49,7 @@ export function PictureBook({
 
   return (
     <div className="pb-10 fade-up">
-      {/* as big as the screen allows, keeping the 16:9 picture shape */}
       <div className="relative mx-auto" style={{ width: "min(calc(100vw - 112px), calc((100vh - 150px) * 16 / 9))" }}>
-        {/* the page */}
         <div className="relative aspect-[16/9] rounded-[28px] overflow-hidden" style={{ background: PAPER, color: INK, boxShadow: "0 40px 80px rgba(8,12,28,0.5)", containerType: "inline-size" }}>
 {at === pages.length ? (
  <Quiz storyId={story.id} questions={story.questions ?? []} />
@@ -83,7 +78,6 @@ export function PictureBook({
     </div>
   </div>
 )}
-          {/* download the nearby pages in the background so turning is instant */}
           <div className="absolute inset-0 invisible pointer-events-none" aria-hidden>
             {[at - 1, at + 1, at + 2].filter((i) => i >= 0 && i < pages.length).map((i) => (
               <Image key={pages[i]} src={pages[i]} alt="" fill sizes={BOOK_SIZES} loading="eager" fetchPriority="low" className="object-contain" />
@@ -91,12 +85,10 @@ export function PictureBook({
           </div>
         </div>
 
-        {/* turn buttons */}
         <button onClick={(e) => { e.stopPropagation(); turn(-1) }} disabled={at === 0} aria-label="Өмнөх хуудас" title="Өмнөх хуудас" className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full grid place-items-center bg-white shadow-xl transition-opacity disabled:opacity-0" style={{ color: INK }}><IconPrev /></button>
         <button onClick={(e) => { e.stopPropagation(); turn(1) }} disabled={at === last} aria-label="Дараагийн хуудас" title="Дараагийн хуудас" className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full grid place-items-center bg-white shadow-xl transition-opacity disabled:opacity-0" style={{ color: INK }}><IconNext /></button>
       </div>
 
-      {/* page dots */}
       <div className="mt-6 flex justify-center gap-2">
         {pages.map((_, i) => (
           <button

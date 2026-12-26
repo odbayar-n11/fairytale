@@ -15,12 +15,11 @@ import { SearchPanel } from "./components/SearchPanel"
 import type { StoryQuizScore } from "./components/StoryImage"
 import { accentOf, BG, clamp, FLIP_MS, type ActiveWord, type Flip, type Panel } from "./components/theme"
 
-// the home screen: holds the state and puts the pieces from ./components together
 export default function Page() {
   const { user, token, loading, logout } = useAuth()
 
-  const [page, setPage] = useState(0) // which story the book is open at
-  const [flip, setFlip] = useState<Flip>(null) // page being turned
+  const [page, setPage] = useState(0)
+  const [flip, setFlip] = useState<Flip>(null)
   const [view, setView] = useState<"book" | "grid">("book")
   const [panel, setPanel] = useState<Panel>("none")
   const [query, setQuery] = useState("")
@@ -87,7 +86,6 @@ export default function Page() {
     return () => window.removeEventListener("quiz-result-saved", onQuizResultSaved)
   }, [])
 
-  // no page scrolling / bouncing, background matches so no white edge
   useEffect(() => {
     const root = document.documentElement
     const body = document.body
@@ -105,7 +103,6 @@ export default function Page() {
 
   const max = Math.max(total - 1, 0)
 
-  // turn the page to another story (one turn, even when jumping several stories)
   const goTo = useCallback(
     (index: number) => {
       const to = clamp(index, 0, max)
@@ -141,7 +138,6 @@ export default function Page() {
     return <div style={{ background: BG }} className="h-screen grid place-items-center text-white/60 text-sm tracking-widest uppercase">Үлгэр ачаалж байна…</div>
   }
 
-  // open a story from the grid or search and show it in the book
   const pick = (index: number) => {
     goTo(index)
     setView("book")
@@ -175,13 +171,12 @@ export default function Page() {
   onPointerUp={(event) => {
     if (drag.current?.moved) {
       const dx = event.clientX - drag.current.x
-      if (Math.abs(dx) > 60) goTo(center + (dx < 0 ? 1 : -1)) // drag left = next page
+      if (Math.abs(dx) > 60) goTo(center + (dx < 0 ? 1 : -1))
     }
     setTimeout(() => (drag.current = null), 0)
   }}
   onPointerLeave={() => (drag.current = null)}
   >
-    {/* top bar */}
     <div className="absolute top-0 inset-x-0 z-[60] flex items-center justify-between px-6 pt-5">
       <div className="flex gap-3">
         <RoundButton active={view === "book"} onClick={() => setView("book")} label="Ном хэлбэрээр"><IconBook /></RoundButton>
@@ -193,7 +188,6 @@ export default function Page() {
       </div>
     </div>
 
-    {/* title */}
     <div className="absolute top-14 inset-x-0 z-[50] text-center pointer-events-none">
       <h1 className="text-[40px] font-extrabold tracking-tight">Үлгэр</h1>
       <p className="mt-1 text-sm font-semibold text-white/75 flex items-center justify-center gap-1.5">

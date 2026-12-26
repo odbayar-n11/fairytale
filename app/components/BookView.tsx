@@ -4,10 +4,9 @@ import { IconBook, IconNext, IconPrev } from "./icons"
 import { QuizStars, StoryImage, type StoryQuizScore } from "./StoryImage"
 import { accentOf, INK, type Flip } from "./theme"
 
-const PAGE_RATIO = 0.89 // one page = half of a 16:9 cover
-const COVER_SIZES = "min(70vw, 926px)" // the open book is never wider than this (see book geometry)
+const PAGE_RATIO = 0.89
+const COVER_SIZES = "min(70vw, 926px)"
 
-// the open book in the middle of the screen + the toolbar under it
 export function BookView({
   center,
   flip,
@@ -27,7 +26,6 @@ export function BookView({
 }) {
   const max = Math.max(stories.length - 1, 0)
 
-  // ---------- book geometry ----------
   const bookH = Math.min(stage.h * 0.58, 520, (stage.w * 0.7) / (2 * PAGE_RATIO))
   const pageW = bookH * PAGE_RATIO
   const cx = stage.w / 2
@@ -35,21 +33,21 @@ export function BookView({
 
   return (
     <>
-      {/* floor shadow + reflection */}
+
       <div className="absolute pointer-events-none" style={{ left: cx - pageW * 1.6, top: cy + bookH / 2 - 10, width: pageW * 3.2, height: 90, background: "radial-gradient(ellipse at center, rgba(10,14,30,0.55), transparent 70%)", filter: "blur(6px)" }} />
 
       <div className="absolute inset-0" style={{ perspective: 1800, perspectiveOrigin: `${cx}px ${cy}px` }}>
-        {/* open book: the cover picture spread over two pages with a fold in the middle */}
+
         <div
         className="absolute"
         style={{ left: cx - pageW, top: cy - bookH / 2, width: pageW * 2, height: bookH, zIndex: 60, perspective: 1300 }}
         >
-          {/* paper edges under the pages (book thickness) */}
+
           {[3, 2, 1].map((n) => (
             <div key={n} className="absolute rounded-[20px]" style={{ left: -n * 3, right: -n * 3, top: n * 2, bottom: -n * 3, background: n % 2 ? "#e9e2d4" : "#d9d1c1", boxShadow: n === 3 ? "0 30px 60px rgba(8,12,28,0.55)" : undefined }} />
           ))}
 
-          {/* the two open pages. While turning, they show what is underneath the turning page */}
+
           {([-1, 1] as const).map((half) => {
             const shown = !flip ? center : (half === flip.dir ? flip.to : flip.from)
             const revealed = flip && half === flip.dir
@@ -69,13 +67,13 @@ export function BookView({
               }}
               >
                 <PageHalf story={stories[shown]} accent={accentOf(shown)} half={half} pageW={pageW} score={scores[stories[shown].id]} />
-                {/* the page being uncovered starts in the turning page's shadow */}
+
                 {revealed && <div className="absolute inset-0 pointer-events-none turn-reveal" />}
               </button>
             )
           })}
 
-          {/* the page that turns: front = current story, back = the story it turns to */}
+
           {flip && (
             <div
             key={`${flip.from}-${flip.to}`}
@@ -88,7 +86,7 @@ export function BookView({
               zIndex: 5,
             }}
             >
-              {/* front */}
+
               <div
               className="absolute inset-0 overflow-hidden"
               style={{ backfaceVisibility: "hidden", borderRadius: flip.dir > 0 ? "6px 20px 20px 6px" : "20px 6px 6px 20px", background: accentOf(flip.from) }}
@@ -96,7 +94,7 @@ export function BookView({
                 <PageHalf story={stories[flip.from]} accent={accentOf(flip.from)} half={flip.dir} pageW={pageW} score={scores[stories[flip.from].id]} />
                 <div className="absolute inset-0 turn-shade-front" style={{ background: `linear-gradient(${flip.dir > 0 ? "90deg" : "270deg"}, rgba(0,0,0,0.35), rgba(0,0,0,0.1))` }} />
               </div>
-              {/* back */}
+
               <div
               className="absolute inset-0 overflow-hidden"
               style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)", borderRadius: flip.dir > 0 ? "20px 6px 6px 20px" : "6px 20px 20px 6px", background: accentOf(flip.to) }}
@@ -107,10 +105,10 @@ export function BookView({
             </div>
           )}
 
-          {/* spine crease */}
+
           <div className="absolute top-0 h-full pointer-events-none" style={{ left: pageW - 1, width: 2, background: "rgba(0,0,0,0.16)", boxShadow: "0 0 4px 1px rgba(0,0,0,0.08)" }} />
 
-          {/* Унших: sits on the right page and bends with it; hidden while a page turns */}
+
           <div
           className="absolute top-0 h-full pointer-events-none transition-opacity duration-200"
           style={{ left: pageW, width: pageW, transformOrigin: "left center", transform: "rotateY(-11deg)", opacity: flip ? 0 : 1, zIndex: 6 }}
@@ -126,14 +124,14 @@ export function BookView({
         </div>
       </div>
 
-      {/* download the covers of the previous and next story in the background, so a turned page is never blank */}
+
       <div className="absolute invisible pointer-events-none" style={{ width: pageW * 2, height: bookH }} aria-hidden>
         {[center - 1, center + 1].filter((i) => i >= 0 && i <= max).map((i) => (
           <StoryImage key={stories[i].id} story={stories[i]} accent={accentOf(i)} big sizes={COVER_SIZES} />
         ))}
       </div>
 
-      {/* bottom toolbar */}
+
       <div className="absolute inset-x-0 z-[60] flex justify-center gap-4" style={{ top: Math.min(cy + bookH / 2 + 34, stage.h - 72) }}>
         <ToolButton label="Өмнөх үлгэр" onClick={() => goTo(center - 1)} disabled={center <= 0}><IconPrev /></ToolButton>
         <ToolButton label="Дараагийн үлгэр" onClick={() => goTo(center + 1)} disabled={center >= max}><IconNext /></ToolButton>
@@ -142,7 +140,6 @@ export function BookView({
   )
 }
 
-// one page of the open book: the left or right half of a story's cover
 function PageHalf({ story, accent, half, pageW, score }: { story: Story; accent: string; half: -1 | 1; pageW: number; score?: StoryQuizScore }) {
   return (
     <>
@@ -158,7 +155,7 @@ function PageHalf({ story, accent, half, pageW, score }: { story: Story; accent:
           </>
         )}
       </div>
-      {/* soft shading into the fold + light on the outer edge */}
+
       <div
       className="absolute inset-0 pointer-events-none"
       style={{

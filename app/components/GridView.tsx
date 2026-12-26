@@ -2,7 +2,6 @@ import { stories } from "../stories"
 import { QuizStars, StoryImage, type StoryQuizScore } from "./StoryImage"
 import { accentOf, pad } from "./theme"
 
-// all stories as cover cards; clicking one opens it in the book
 export function GridView({ center, onPick, scores }: { center: number; onPick: (index: number) => void; scores: Record<string, StoryQuizScore> }) {
   return (
     <div className="absolute inset-x-0 bottom-0 top-36 overflow-y-auto overscroll-contain px-8 pb-12 fade-up">

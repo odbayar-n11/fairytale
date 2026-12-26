@@ -11,7 +11,6 @@ type QuizResult = {
   createdAt: string
 }
 
-// account menu: who is logged in, all stories, log out
 export function MenuPanel({
   user,
   onShowAll,
