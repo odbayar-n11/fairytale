@@ -1,37 +1,31 @@
 import { stories, type Story } from "../stories"
 import { ToolButton } from "./buttons"
-import { IconBook, IconDots, IconNext, IconPrev } from "./icons"
+import { IconBook, IconNext, IconPrev } from "./icons"
 import { QuizStars, StoryImage, type StoryQuizScore } from "./StoryImage"
-import { accentOf, INK, pad, wordCount, type Flip } from "./theme"
+import { accentOf, INK, type Flip } from "./theme"
 
 const PAGE_RATIO = 0.89 // one page = half of a 16:9 cover
 const COVER_SIZES = "min(70vw, 926px)" // the open book is never wider than this (see book geometry)
 
-// the open book in the middle of the screen + the toolbar and details popover under it
+// the open book in the middle of the screen + the toolbar under it
 export function BookView({
   center,
   flip,
   stage,
-  infoOpen,
   wasDragged,
   onOpen,
-  onToggleInfo,
   goTo,
   scores,
 }: {
   center: number
   flip: Flip
   stage: { w: number; h: number }
-  infoOpen: boolean
   wasDragged: () => boolean
   onOpen: () => void
-  onToggleInfo: () => void
   goTo: (index: number) => void
   scores: Record<string, StoryQuizScore>
 }) {
-  const story = stories[center]
-  const total = stories.length
-  const max = Math.max(total - 1, 0)
+  const max = Math.max(stories.length - 1, 0)
 
   // ---------- book geometry ----------
   const bookH = Math.min(stage.h * 0.58, 520, (stage.w * 0.7) / (2 * PAGE_RATIO))
@@ -142,25 +136,8 @@ export function BookView({
       {/* bottom toolbar */}
       <div className="absolute inset-x-0 z-[60] flex justify-center gap-4" style={{ top: Math.min(cy + bookH / 2 + 34, stage.h - 72) }}>
         <ToolButton label="Өмнөх үлгэр" onClick={() => goTo(center - 1)} disabled={center <= 0}><IconPrev /></ToolButton>
-        <ToolButton label="Дэлгэрэнгүй" onClick={onToggleInfo}><IconDots /></ToolButton>
         <ToolButton label="Дараагийн үлгэр" onClick={() => goTo(center + 1)} disabled={center >= max}><IconNext /></ToolButton>
       </div>
-
-      {/* details popover */}
-      {infoOpen && (
-        <div className="pop absolute z-[70] left-1/2 -translate-x-1/2 w-80 rounded-3xl p-5 shadow-2xl" style={{ bottom: stage.h - Math.min(cy + bookH / 2 + 24, stage.h - 82), background: "rgba(255,255,255,0.95)", color: INK }}>
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] opacity-50">Үлгэр {pad(center + 1)} / {pad(total)}</p>
-          <h3 className="font-title text-2xl mt-1">{story.title}</h3>
-          <div className="grid grid-cols-2 gap-3 mt-4">
-            <div className="rounded-2xl p-3" style={{ background: "#eef0f6" }}><div className="font-title text-3xl">{wordCount(story)}</div><div className="text-xs opacity-60">нийт үг</div></div>
-            <div className="rounded-2xl p-3" style={{ background: "#eef0f6" }}><div className="font-title text-3xl">{story.words.length}</div><div className="text-xs opacity-60">орчуулгатай үг</div></div>
-          </div>
-          <div className="mt-4 text-sm space-y-2">
-            <div className="flex justify-between"><span className="opacity-60">Хэл</span><b>Солонгос → Монгол</b></div>
-            <div className="flex justify-between"><span className="opacity-60">Жишээ үгс</span><b className="truncate ml-4">{story.words.slice(0, 3).map((w) => w.word).join(" · ") || "-"}</b></div>
-          </div>
-        </div>
-      )}
     </>
   )
 }

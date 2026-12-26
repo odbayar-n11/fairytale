@@ -206,11 +206,9 @@ export default function Page() {
       center={center}
       flip={flip}
       stage={stage}
-      infoOpen={panel === "info"}
       scores={quizScores}
       wasDragged={() => !!drag.current?.moved}
       onOpen={() => setPanel("read")}
-      onToggleInfo={() => setPanel(panel === "info" ? "none" : "info")}
       goTo={goTo}
       />
     )}
