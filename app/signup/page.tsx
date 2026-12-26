@@ -1,8 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { useAuth } from "../AuthProvider"
+import { AuthCard, AuthField } from "../components/AuthCard"
+import { IconMail, IconUser } from "../components/icons"
 
 export default function Page() {
   const { signup } = useAuth()
@@ -18,8 +19,7 @@ export default function Page() {
     setUser({ ...user, [event.target.name]: event.target.value})
   }
 
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault()
+  const handleSubmit = async () => {
     setError("")
     try {
       await signup(user.username, user.email, user.password)
@@ -29,32 +29,20 @@ export default function Page() {
   }
 
   return (
-  <form onSubmit={handleSubmit}>
-    <h1>Бүртгүүлэх</h1>
-    <input
-    placeholder="хэрэглэгчийн нэр"
-    value={user.username}
-    onChange={handleInput}
-    name="username"
-    ></input><br/>
-    <input 
-    placeholder="имэйл"
-    value={user.email}
-    onChange={handleInput}
-    name="email"
-    type="email"
-    ></input><br/>
-    <input 
-    placeholder="нууц үг"
-    value={user.password}
-    onChange={handleInput}
-    name="password"
-    type="password"
-    ></input><br/>
-    {error && <p style={{ color: "red" }}>{error}</p>}
-    <button type="submit">Бүртгүүлэх</button>
-    <br/>
-    <Link href="/login">Бүртгэлтэй юу? Нэвтрэх</Link>
-  </form>
-)
+    <AuthCard
+    title="Бүртгүүлэх ✨"
+    subtitle="Шинэ бүртгэл үүсгээрэй."
+    image="/stories/horangi-gotgam.webp"
+    // zoomed in on the boy and the tiger, so the title is not cut off at the edges
+    imageClassName="lg:object-[26%_50%] lg:origin-bottom lg:scale-[1.42]"
+    button="Бүртгүүлэх"
+    error={error}
+    onSubmit={handleSubmit}
+    footer={{ text: "Бүртгэлтэй юу?", link: "Нэвтрэх", href: "/login" }}
+    >
+      <AuthField label="Хэрэглэгчийн нэр" name="username" autoComplete="username" value={user.username} onChange={handleInput} icon={<IconUser />} />
+      <AuthField label="Имэйл" name="email" type="email" autoComplete="email" value={user.email} onChange={handleInput} icon={<IconMail />} />
+      <AuthField label="Нууц үг" name="password" type="password" autoComplete="new-password" value={user.password} onChange={handleInput} />
+    </AuthCard>
+  )
 }

@@ -5,6 +5,7 @@ import { QuizStars, StoryImage, type StoryQuizScore } from "./StoryImage"
 import { accentOf, INK, pad, wordCount, type Flip } from "./theme"
 
 const PAGE_RATIO = 0.89 // one page = half of a 16:9 cover
+const COVER_SIZES = "min(70vw, 926px)" // the open book is never wider than this (see book geometry)
 
 // the open book in the middle of the screen + the toolbar and details popover under it
 export function BookView({
@@ -131,6 +132,13 @@ export function BookView({
         </div>
       </div>
 
+      {/* download the covers of the previous and next story in the background, so a turned page is never blank */}
+      <div className="absolute invisible pointer-events-none" style={{ width: pageW * 2, height: bookH }} aria-hidden>
+        {[center - 1, center + 1].filter((i) => i >= 0 && i <= max).map((i) => (
+          <StoryImage key={stories[i].id} story={stories[i]} accent={accentOf(i)} big sizes={COVER_SIZES} />
+        ))}
+      </div>
+
       {/* bottom toolbar */}
       <div className="absolute inset-x-0 z-[60] flex justify-center gap-4" style={{ top: Math.min(cy + bookH / 2 + 34, stage.h - 72) }}>
         <ToolButton label="Өмнөх үлгэр" onClick={() => goTo(center - 1)} disabled={center <= 0}><IconPrev /></ToolButton>
@@ -162,7 +170,7 @@ function PageHalf({ story, accent, half, pageW, score }: { story: Story; accent:
   return (
     <>
       <div className="absolute top-0 h-full" style={{ left: half < 0 ? 0 : -pageW, width: pageW * 2 }}>
-        <StoryImage story={story} accent={accent} big />
+        <StoryImage story={story} accent={accent} big sizes={COVER_SIZES} />
         {half === 1 && score && <QuizStars score={score} />}
         {!story.image && (
           <>
