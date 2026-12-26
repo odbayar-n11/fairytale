@@ -1,7 +1,7 @@
 import { stories, type Story } from "../stories"
 import { ToolButton } from "./buttons"
 import { IconBook, IconDots, IconNext, IconPrev } from "./icons"
-import { StoryImage } from "./StoryImage"
+import { QuizStars, StoryImage, type StoryQuizScore } from "./StoryImage"
 import { accentOf, INK, pad, wordCount, type Flip } from "./theme"
 
 const PAGE_RATIO = 0.89 // one page = half of a 16:9 cover
@@ -16,6 +16,7 @@ export function BookView({
   onOpen,
   onToggleInfo,
   goTo,
+  scores,
 }: {
   center: number
   flip: Flip
@@ -25,6 +26,7 @@ export function BookView({
   onOpen: () => void
   onToggleInfo: () => void
   goTo: (index: number) => void
+  scores: Record<string, StoryQuizScore>
 }) {
   const story = stories[center]
   const total = stories.length
@@ -71,7 +73,7 @@ export function BookView({
                 background: accentOf(shown),
               }}
               >
-                <PageHalf story={stories[shown]} accent={accentOf(shown)} half={half} pageW={pageW} />
+                <PageHalf story={stories[shown]} accent={accentOf(shown)} half={half} pageW={pageW} score={scores[stories[shown].id]} />
                 {/* the page being uncovered starts in the turning page's shadow */}
                 {revealed && <div className="absolute inset-0 pointer-events-none turn-reveal" />}
               </button>
@@ -96,7 +98,7 @@ export function BookView({
               className="absolute inset-0 overflow-hidden"
               style={{ backfaceVisibility: "hidden", borderRadius: flip.dir > 0 ? "6px 20px 20px 6px" : "20px 6px 6px 20px", background: accentOf(flip.from) }}
               >
-                <PageHalf story={stories[flip.from]} accent={accentOf(flip.from)} half={flip.dir} pageW={pageW} />
+                <PageHalf story={stories[flip.from]} accent={accentOf(flip.from)} half={flip.dir} pageW={pageW} score={scores[stories[flip.from].id]} />
                 <div className="absolute inset-0 turn-shade-front" style={{ background: `linear-gradient(${flip.dir > 0 ? "90deg" : "270deg"}, rgba(0,0,0,0.35), rgba(0,0,0,0.1))` }} />
               </div>
               {/* back */}
@@ -104,7 +106,7 @@ export function BookView({
               className="absolute inset-0 overflow-hidden"
               style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)", borderRadius: flip.dir > 0 ? "20px 6px 6px 20px" : "6px 20px 20px 6px", background: accentOf(flip.to) }}
               >
-                <PageHalf story={stories[flip.to]} accent={accentOf(flip.to)} half={flip.dir > 0 ? -1 : 1} pageW={pageW} />
+                <PageHalf story={stories[flip.to]} accent={accentOf(flip.to)} half={flip.dir > 0 ? -1 : 1} pageW={pageW} score={scores[stories[flip.to].id]} />
                 <div className="absolute inset-0 turn-shade-back" style={{ background: `linear-gradient(${flip.dir > 0 ? "270deg" : "90deg"}, rgba(0,0,0,0.35), rgba(0,0,0,0.1))` }} />
               </div>
             </div>
@@ -156,11 +158,12 @@ export function BookView({
 }
 
 // one page of the open book: the left or right half of a story's cover
-function PageHalf({ story, accent, half, pageW }: { story: Story; accent: string; half: -1 | 1; pageW: number }) {
+function PageHalf({ story, accent, half, pageW, score }: { story: Story; accent: string; half: -1 | 1; pageW: number; score?: StoryQuizScore }) {
   return (
     <>
       <div className="absolute top-0 h-full" style={{ left: half < 0 ? 0 : -pageW, width: pageW * 2 }}>
         <StoryImage story={story} accent={accent} big />
+        {half === 1 && score && <QuizStars score={score} />}
         {!story.image && (
           <>
             <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.6), transparent 45%)" }} />

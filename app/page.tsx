@@ -2,7 +2,7 @@
 
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { useAuth } from "./AuthProvider"
+import { API_URL, useAuth } from "./AuthProvider"
 import { stories } from "./stories"
 import { BookView } from "./components/BookView"
 import { RoundButton } from "./components/buttons"
@@ -12,11 +12,12 @@ import { IconBook, IconGrid, IconMenu, IconSearch } from "./components/icons"
 import { MenuPanel } from "./components/MenuPanel"
 import { Reader } from "./components/Reader"
 import { SearchPanel } from "./components/SearchPanel"
+import type { StoryQuizScore } from "./components/StoryImage"
 import { accentOf, BG, clamp, FLIP_MS, type ActiveWord, type Flip, type Panel } from "./components/theme"
 
 // the home screen: holds the state and puts the pieces from ./components together
 export default function Page() {
-  const { user, loading, logout } = useAuth()
+  const { user, token, loading, logout } = useAuth()
 
   const [page, setPage] = useState(0) // which story the book is open at
   const [flip, setFlip] = useState<Flip>(null) // page being turned
@@ -25,6 +26,7 @@ export default function Page() {
   const [query, setQuery] = useState("")
   const [activeWord, setActiveWord] = useState<ActiveWord>(null)
   const [stage, setStage] = useState({ w: 1200, h: 800 })
+  const [quizScores, setQuizScores] = useState<Record<string, StoryQuizScore>>({})
 
   const flipping = useRef(false)
   const wheel = useRef({ sum: 0, timer: null as ReturnType<typeof setTimeout> | null })
@@ -37,6 +39,52 @@ export default function Page() {
     resize()
     window.addEventListener("resize", resize)
     return () => window.removeEventListener("resize", resize)
+  }, [])
+
+  useEffect(() => {
+    if (!token) return
+
+    let active = true
+    fetch(`${API_URL}/quiz-results`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load quiz results")
+        return response.json() as Promise<Array<StoryQuizScore & { storyId: string }>>
+      })
+      .then((results) => {
+        if (!active) return
+        const latest: Record<string, StoryQuizScore> = {}
+        for (const result of results) {
+          if (!latest[result.storyId]) {
+            latest[result.storyId] = {
+              correctAnswers: result.correctAnswers,
+              totalQuestions: result.totalQuestions,
+            }
+          }
+        }
+        setQuizScores(latest)
+      })
+      .catch(() => {})
+
+    return () => {
+      active = false
+    }
+  }, [token])
+
+  useEffect(() => {
+    const onQuizResultSaved = (event: Event) => {
+      const result = (event as CustomEvent<StoryQuizScore & { storyId: string }>).detail
+      if (!result) return
+      setQuizScores((current) => ({
+        ...current,
+        [result.storyId]: {
+          correctAnswers: result.correctAnswers,
+          totalQuestions: result.totalQuestions,
+        },
+      }))
+    }
+
+    window.addEventListener("quiz-result-saved", onQuizResultSaved)
+    return () => window.removeEventListener("quiz-result-saved", onQuizResultSaved)
   }, [])
 
   // no page scrolling / bouncing, background matches so no white edge
@@ -159,6 +207,7 @@ export default function Page() {
       flip={flip}
       stage={stage}
       infoOpen={panel === "info"}
+      scores={quizScores}
       wasDragged={() => !!drag.current?.moved}
       onOpen={() => setPanel("read")}
       onToggleInfo={() => setPanel(panel === "info" ? "none" : "info")}
@@ -168,7 +217,7 @@ export default function Page() {
 
     {view === "book" && !story && <EmptyLibrary />}
 
-    {view === "grid" && <GridView center={center} onPick={pick} />}
+    {view === "grid" && <GridView center={center} onPick={pick} scores={quizScores} />}
 
     {panel === "search" && <SearchPanel query={query} setQuery={setQuery} onPick={pick} onClose={() => setPanel("none")} />}
 

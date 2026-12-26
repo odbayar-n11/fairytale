@@ -39,6 +39,13 @@ export default function Quiz({ storyId, questions }: QuizProps) {
       })
 
       if (!response.ok) throw new Error("Could not save quiz result")
+      window.dispatchEvent(new CustomEvent("quiz-result-saved", {
+        detail: {
+          storyId,
+          correctAnswers,
+          totalQuestions: questions.length,
+        },
+      }))
       setSaveState("saved")
     } catch {
       setSaveState("failed")
